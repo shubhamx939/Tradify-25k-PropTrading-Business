@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tradeify Select 25K Daily Business SOP</title>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --navy: #1e293b;
+      --slate: #334155;
+      --forest: #1f3b35;
+      --wine: #4b2337;
+      --mist: #f4f7fb;
+      --soft: #e8eef5;
+      --line: #c8d2df;
+      --muted: #5b6472;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    .page {
+      width: min(1200px, calc(100vw - 32px));
+      margin: 20px auto 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 18px;
+      padding: 28px;
+      border: 3px solid var(--ink);
+      background:
+        linear-gradient(135deg, rgba(30, 41, 59, 0.06), rgba(30, 41, 59, 0) 55%),
+        linear-gradient(180deg, #ffffff, #fbfdff);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 12px;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 18px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-box {
+      border: 2px solid var(--ink);
+      background: var(--mist);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .hero-box.dark {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .hero-box .label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero-box .value {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .hero-box p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+
+    .card {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      padding: 16px;
+    }
+
+    .card.navy { border-top: 8px solid var(--navy); }
+    .card.forest { border-top: 8px solid var(--forest); }
+    .card.wine { border-top: 8px solid var(--wine); }
+    .card.slate { border-top: 8px solid var(--slate); }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1.5px solid var(--line);
+      background: var(--mist);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .stat .label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat .value {
+      font-size: 26px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .stat .detail {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .rule-grid,
+    .steps,
+    .bullet-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rule,
+    .step,
+    .panel {
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .rule strong,
+    .step strong,
+    .panel strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .rule p,
+    .step p,
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--line);
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 10px 11px;
+      vertical-align: top;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    td {
+      background: #ffffff;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .formula {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1.5px dashed var(--navy);
+      background: var(--mist);
+      font-family: Menlo, Consolas, monospace;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+
+    .callout {
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 14px 16px;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .calendar-note {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .calendar-table tbody tr:nth-child(even) td {
+      background: #fbfcfe;
+    }
+
+    .phase-tag {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .phase-eval { background: var(--forest); }
+    .phase-funded { background: var(--navy); }
+    .phase-weekend { background: var(--slate); }
+    .phase-holiday { background: var(--wine); }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li + li {
+      margin-top: 7px;
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 2px solid var(--ink);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .span-8,
+      .span-7,
+      .span-6,
+      .span-5,
+      .span-4 {
+        grid-column: span 12;
+      }
+    }
+
+    @media print {
+      body {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .page {
+        width: auto;
+        margin: 0;
+      }
+
+      .card,
+      .hero-box,
+      .stat,
+      .rule,
+      .step,
+      .panel,
+      .callout {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Tradeify Select 25K Daily</div>
+        <h1>Prop Trading<br />Business SOP</h1>
+        <p class="subtitle">
+          This document models a 5-account Tradeify startup beginning on May 4, 2026 and then running
+          a funded cashflow business at a steady $200 profit target per funded trading day, per account.
+        </p>
+      </div>
+      <aside class="hero-panel">
+        <div class="hero-box dark">
+          <span class="label">Official Website</span>
+          <div class="value">Tradeify</div>
+          <p><a href="https://tradeify.co/" style="color:#ffffff;">https://tradeify.co/</a></p>
+        </div>
+        <div class="hero-box">
+          <span class="label">Business Use Case</span>
+          <div class="value">5 Accounts</div>
+          <p>Gold micro futures, Daily funded path, conservative cashflow extraction, account survival first.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="layout">
+      <article class="card navy span-12">
+        <div class="kicker">Accuracy Note</div>
+        <p class="lead">
+          This version starts on Monday, May 4, 2026 after the opening weekend. With a fixed $200 pace in
+          evaluation, the Tradeify target is not reached in the minimum 3 days. The pass therefore happens on
+          the 8th evaluation trading day at $1,600 total profit, and the funded business then begins from a
+          fresh 25K base balance because funded accounts start at base size rather than carrying over evaluation profits.
+        </p>
+      </article>
+
+      <article class="card forest span-12">
+        <h2 class="section-title">1. Business Snapshot</h2>
+        <div class="stats">
+          <div class="stat">
+            <span class="label">Plan</span>
+            <div class="value">Select 25K Daily</div>
+            <div class="detail">One-contract business model on 5 funded seats.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Startup Date</span>
+            <div class="value">May 4</div>
+            <div class="detail">90-calendar-day operating window ends August 1, 2026.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Funded Pace</span>
+            <div class="value">$200</div>
+            <div class="detail">Per funded trading day, per account.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Payout Split</span>
+            <div class="value">90 / 10</div>
+            <div class="detail">Requested payouts become take-home cash at 90%.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Initial 5-Account Cost</span>
+            <div class="value">$545</div>
+            <div class="detail">Standard 5-account startup cost at the regular $109 per account list price before trading begins.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card slate span-7">
+        <h2 class="section-title">2. Official Rules That Control The Business</h2>
+        <div class="rule-grid">
+          <div class="rule">
+            <strong>Evaluation target</strong>
+            <p>$1,500 in a minimum of 3 trading days.</p>
+          </div>
+          <div class="rule">
+            <strong>Evaluation consistency</strong>
+            <p>40%, so a clean 3-day pass must spread profits instead of relying on one oversized day.</p>
+          </div>
+          <div class="rule">
+            <strong>Trailing drawdown</strong>
+            <p>$1,000 end-of-day trailing max drawdown across evaluation and funded phases.</p>
+          </div>
+          <div class="rule">
+            <strong>Daily loss limit</strong>
+            <p>$500 on the Daily funded path. Your own stop should stay much tighter than this.</p>
+          </div>
+          <div class="rule">
+            <strong>Daily payout rules</strong>
+            <p>Minimum payout request is $250. Maximum is $600. Payout must also stay above the $1,100 buffer.</p>
+          </div>
+          <div class="rule">
+            <strong>Funded reset level</strong>
+            <p>After a $300 or $400 request, the next funded day begins from the post-withdrawal balance, not the pre-withdrawal balance.</p>
+          </div>
+          <div class="rule">
+            <strong>Funded account start</strong>
+            <p>Funded starts from the base account size, so evaluation profits do not become funded working capital.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wine span-5">
+        <h2 class="section-title">3. Core Business Mindset</h2>
+        <div class="steps">
+          <div class="step">
+            <strong>Seat survival first</strong>
+            <p>You are building a payout engine, not chasing a screenshot day.</p>
+          </div>
+          <div class="step">
+            <strong>Daily target is a business pace</strong>
+            <p>$200 is the funded operating target, not a reason to force trades in poor market conditions.</p>
+          </div>
+          <div class="step">
+            <strong>Cash matters, not notional size</strong>
+            <p>Only requested payouts and take-home dollars count as business output.</p>
+          </div>
+          <div class="step">
+            <strong>Reset math matters</strong>
+            <p>Every withdrawal changes tomorrow’s starting balance, so post-withdrawal capital must be tracked exactly.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card navy span-12">
+        <h2 class="section-title">4. Startup And Funded Cashflow Logic</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Daily Target</th>
+                <th>Why</th>
+                <th>Business Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Evaluation startup</td>
+                <td>$200 per day for 8 trading days</td>
+                <td>This fixed pace clears the official $1,500 target on the 8th trading day, reaching $1,600 total evaluation profit.</td>
+                <td>Evaluation passes on Wednesday, May 13, 2026.</td>
+              </tr>
+              <tr>
+                <td>Funded business phase</td>
+                <td>$200 per funded trading day</td>
+                <td>This is the recurring cashflow pace the business is designed around.</td>
+                <td>First payout request occurs on Friday, May 22, 2026.</td>
+              </tr>
+              <tr>
+                <td>Repeating funded cycle</td>
+                <td>$200, then $200, then request</td>
+                <td>Once funded balance cycles between $26,100, $26,300, and $26,500, a $400 request becomes available every second profitable funded day.</td>
+                <td>Stable take-home rhythm of $360 per account on each payout day.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formula">25,000 base funded balance + 1,100 buffer = 26,100 working floor after payout</div>
+        <div class="formula">26,100 + 200 = 26,300 (no payout) | 26,300 + 200 = 26,500 (request 400, reset to 26,100)</div>
+      </article>
+
+      <article class="card forest span-7">
+        <h2 class="section-title">5. Operating Rules For The Trader</h2>
+        <div class="steps">
+          <div class="step">
+            <strong>Before market</strong>
+            <p>Mark only the cleanest Gold micro levels. If structure is unclear, the correct business decision is no trade.</p>
+          </div>
+          <div class="step">
+            <strong>During market</strong>
+            <p>Stay focused on one setup family and one instrument. Stop as soon as the daily business objective is complete.</p>
+          </div>
+          <div class="step">
+            <strong>Risk discipline</strong>
+            <p>Use a much tighter personal stop than Tradeify’s DLL. A red day is acceptable. Account damage is not.</p>
+          </div>
+          <div class="step">
+            <strong>After market</strong>
+            <p>Check whether payout is available, request only after confirming the buffer math, and log the post-withdrawal starting balance for the next session.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card slate span-5">
+        <h2 class="section-title">6. Practical Payout Rhythm</h2>
+        <div class="panel">
+          <strong>First funded payout</strong>
+          <p>Funded Day 7 reaches $26,400. Request $300. Take-home becomes $270. The next funded session starts from $26,100.</p>
+        </div>
+        <div class="panel">
+          <strong>Repeating payout</strong>
+          <p>Every second profitable funded day reaches $26,500. Request $400. Take-home becomes $360. Next funded session resets to $26,100.</p>
+        </div>
+        <div class="panel">
+          <strong>Business average after ramp</strong>
+          <p>About $180 take-home per funded trading day, per account, once the $400 repeating cycle is running.</p>
+        </div>
+      </article>
+
+      <article class="card wine span-12">
+        <h2 class="section-title">7. 90-Day Calendar Summary</h2>
+        <div class="stats">
+          <div class="stat">
+            <span class="label">Eval Complete</span>
+            <div class="value" id="eval-complete">May 13</div>
+            <div class="detail">8 trading days at $200 each.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Funded Start</span>
+            <div class="value" id="funded-start">May 14</div>
+            <div class="detail">Fresh 25K base balance.</div>
+          </div>
+          <div class="stat">
+            <span class="label">First Payout</span>
+            <div class="value" id="first-payout">May 22</div>
+            <div class="detail">First $300 request per account.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Window End</span>
+            <div class="value" id="window-end">Aug 1</div>
+            <div class="detail">90 calendar days from the May 4 start.</div>
+          </div>
+        </div>
+        <div class="stats" style="margin-top:12px;">
+          <div class="stat">
+            <span class="label">Requested / Account</span>
+            <div class="value" id="requested-per-account">$9,500</div>
+            <div class="detail">Calendar total for the 90-day window.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Take-Home / Account</span>
+            <div class="value" id="takehome-per-account">$8,550</div>
+            <div class="detail">After the 90/10 split.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Requested / 5 Accounts</span>
+            <div class="value" id="requested-five">$47,500</div>
+            <div class="detail">Total requested cashflow.</div>
+          </div>
+          <div class="stat">
+            <span class="label">Take-Home / 5 Accounts</span>
+            <div class="value" id="takehome-five">$42,750</div>
+            <div class="detail">Total business cashflow before taxes and trading costs.</div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          <strong>Model Assumption</strong>
+          <p>This calendar assumes every active evaluation day hits +$200, every active funded day hits +$200, there are no red days, no resets, and payout requests are made at the end of the trading day so the next funded session begins from the post-withdrawal balance.</p>
+        </div>
+      </article>
+
+      <article class="card navy span-12">
+        <h2 class="section-title">8. 90-Day Operating Calendar</h2>
+        <p class="calendar-note">
+          The table below covers every calendar day from May 4, 2026 through August 1, 2026. Weekends and major U.S.
+          exchange holidays are marked as non-trading days. Evaluation uses the fixed $200 startup pace. Funded days use the
+          recurring $200 business pace and show exact withdrawal math.
+        </p>
+        <div class="table-wrap">
+          <table class="calendar-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Phase</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>End Balance Before Withdrawal</th>
+                <th>Requested</th>
+                <th>Balance After Withdrawal</th>
+                <th>Take-Home</th>
+              </tr>
+            </thead>
+            <tbody id="calendar-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card forest span-6">
+        <h2 class="section-title">9. Personal Rules That Keep This Safe</h2>
+        <ul>
+          <li>If the chart is unclear, do not trade.</li>
+          <li>If the setup is missed, do not chase the move.</li>
+          <li>If volatility or fills are abnormal, stay flat.</li>
+          <li>If you hit your personal stop, the business is closed for the day.</li>
+          <li>If you hit the funded target cleanly, stop and protect the seat.</li>
+          <li>Track every payout day and every post-withdrawal reset level.</li>
+        </ul>
+      </article>
+
+      <article class="card wine span-6">
+        <h2 class="section-title">10. Official Reference Points</h2>
+        <ul>
+          <li><a href="https://tradeify.co/">Tradeify Official Website</a></li>
+          <li><a href="https://help.tradeify.co/">Tradeify Help Center</a></li>
+          <li><a href="https://help.tradeify.co/en/articles/10495917-how-do-i-get-funded-after-passing-a-challenge">How do I get funded after passing a challenge?</a></li>
+          <li><a href="https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies">Select Flex and Select Daily payout policies</a></li>
+          <li><a href="https://help.tradeify.co/en/articles/12268167-essential-trading-rules-overview">Essential trading rules overview</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer">
+      Tradeify Select 25K Daily business SOP for a May 4, 2026 startup. Use your actual checkout cost, commissions,
+      taxes, and platform costs separately when converting this cashflow model into full ROI.
+    </footer>
+  </main>
+
+  <script>
+    const plan = {
+      start: "2026-05-04",
+      end: "2026-08-01",
+      evalDailyTarget: 200,
+      fundedDailyTarget: 200,
+      fundedBaseBalance: 25000,
+      payoutSplit: 0.9,
+      holidays: {
+        "2026-05-25": "Memorial Day",
+        "2026-06-19": "Juneteenth",
+        "2026-07-03": "Independence Day (observed)"
+      }
+    };
+
+    const tbody = document.getElementById("calendar-body");
+
+    const formatDate = (d) =>
+      d.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
+
+    const formatMoney = (n) =>
+      new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+
+    const phaseTag = (phase) => {
+      const map = {
+        Eval: "phase-eval",
+        Funded: "phase-funded",
+        Weekend: "phase-weekend",
+        Holiday: "phase-holiday"
+      };
+      return `<span class="phase-tag ${map[phase]}">${phase}</span>`;
+    };
+
+    let evalBalance = 25000;
+    let fundedBalance = plan.fundedBaseBalance;
+    let phase = "eval";
+    let evalDay = 0;
+    let fundedDay = 0;
+    let requestedPerAccount = 0;
+    let takeHomePerAccount = 0;
+    let evalCompleteDate = "";
+    let fundedStartDate = "";
+    let firstPayoutDate = "";
+
+    const start = new Date(`${plan.start}T00:00:00`);
+    const end = new Date(`${plan.end}T00:00:00`);
+
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const iso = d.toISOString().slice(0, 10);
+      const weekday = d.getDay();
+      const displayDate = formatDate(d);
+
+      if (weekday === 0 || weekday === 6) {
+        const idleBalance = phase === "eval" ? evalBalance : fundedBalance;
+        tbody.insertAdjacentHTML("beforeend", `
+          <tr>
+            <td>${displayDate}</td>
+            <td>${phaseTag("Weekend")}</td>
+            <td>No trading session</td>
+            <td>—</td>
+            <td>${formatMoney(idleBalance)}</td>
+            <td>—</td>
+            <td>${formatMoney(idleBalance)}</td>
+            <td>—</td>
+          </tr>
+        `);
+        continue;
+      }
+
+      if (plan.holidays[iso]) {
+        const idleBalance = phase === "eval" ? evalBalance : fundedBalance;
+        tbody.insertAdjacentHTML("beforeend", `
+          <tr>
+            <td>${displayDate}</td>
+            <td>${phaseTag("Holiday")}</td>
+            <td>${plan.holidays[iso]}</td>
+            <td>—</td>
+            <td>${formatMoney(idleBalance)}</td>
+            <td>—</td>
+            <td>${formatMoney(idleBalance)}</td>
+            <td>—</td>
+          </tr>
+        `);
+        continue;
+      }
+
+      if (phase === "eval") {
+        evalDay += 1;
+        evalBalance += plan.evalDailyTarget;
+        const note = evalBalance - 25000 >= 1500
+          ? `Eval Day ${evalDay} • Pass evaluation at $1,600 total profit`
+          : `Eval Day ${evalDay}`;
+
+        if (evalBalance - 25000 >= 1500 && !evalCompleteDate) {
+          evalCompleteDate = displayDate;
+        }
+
+        tbody.insertAdjacentHTML("beforeend", `
+          <tr>
+            <td>${displayDate}</td>
+            <td>${phaseTag("Eval")}</td>
+            <td>${note}</td>
+            <td>${formatMoney(plan.evalDailyTarget)}</td>
+            <td>${formatMoney(evalBalance)}</td>
+            <td>—</td>
+            <td>${formatMoney(evalBalance)}</td>
+            <td>—</td>
+          </tr>
+        `);
+
+        if (evalBalance - 25000 >= 1500) {
+          phase = "funded";
+        }
+
+        continue;
+      }
+
+      if (!fundedStartDate) {
+        fundedStartDate = displayDate;
+      }
+
+      fundedDay += 1;
+      fundedBalance += plan.fundedDailyTarget;
+
+      let requested = 0;
+      if (fundedBalance === 26400) {
+        requested = 300;
+      } else if (fundedBalance === 26500) {
+        requested = 400;
+      }
+
+      const postWithdrawal = fundedBalance - requested;
+      const takeHome = requested * plan.payoutSplit;
+
+      if (requested > 0) {
+        requestedPerAccount += requested;
+        takeHomePerAccount += takeHome;
+        if (!firstPayoutDate) {
+          firstPayoutDate = displayDate;
+        }
+      }
+
+      tbody.insertAdjacentHTML("beforeend", `
+        <tr>
+          <td>${displayDate}</td>
+          <td>${phaseTag("Funded")}</td>
+          <td>Funded Day ${fundedDay}</td>
+          <td>${formatMoney(plan.fundedDailyTarget)}</td>
+          <td>${formatMoney(fundedBalance)}</td>
+          <td>${requested ? formatMoney(requested) : "—"}</td>
+          <td>${formatMoney(postWithdrawal)}</td>
+          <td>${takeHome ? formatMoney(takeHome) : "—"}</td>
+        </tr>
+      `);
+
+      fundedBalance = postWithdrawal;
+    }
+
+    document.getElementById("eval-complete").textContent = evalCompleteDate || "—";
+    document.getElementById("funded-start").textContent = fundedStartDate || "—";
+    document.getElementById("first-payout").textContent = firstPayoutDate || "—";
+    document.getElementById("window-end").textContent = formatDate(end);
+    document.getElementById("requested-per-account").textContent = formatMoney(requestedPerAccount);
+    document.getElementById("takehome-per-account").textContent = formatMoney(takeHomePerAccount);
+    document.getElementById("requested-five").textContent = formatMoney(requestedPerAccount * 5);
+    document.getElementById("takehome-five").textContent = formatMoney(takeHomePerAccount * 5);
+  </script>
+</body>
+</html>
